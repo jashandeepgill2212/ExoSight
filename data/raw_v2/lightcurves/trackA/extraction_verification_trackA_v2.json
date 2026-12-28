@@ -1,0 +1,45 @@
+{
+  "verified_at_utc": "2026-12-27T08:59:55.268252+00:00",
+  "status": "PASS",
+  "targets_in_manifest": 100,
+  "targets_verified": 100,
+  "targets_usable_in_v1_split": 99,
+  "targets_excluded_in_v1_split": [
+    8367298
+  ],
+  "observations_verified": 1620,
+  "unique_fits_files_verified": 1620,
+  "total_raw_fits_rows": 6507462,
+  "total_extracted_rows": 6507462,
+  "rows_exact_conservation": true,
+  "preserved_nonfinite_time_rows": 273155,
+  "preserved_nonfinite_pdcsap_flux_rows": 423315,
+  "preserved_default_bitmask_flagged_rows": 401009,
+  "exact_match_counts": {
+    "fits_sha256": 1620,
+    "row_count": 1620,
+    "time_bkjd": 1620,
+    "pdcsap_flux": 1620,
+    "pdcsap_flux_err": 1620,
+    "sap_flux": 1620,
+    "sap_flux_err": 1620,
+    "sap_quality": 1620,
+    "cadenceno": 1620,
+    "quarter": 1620,
+    "quality_bitmask_none": 1620,
+    "lk_finite_time_match": 1620,
+    "lk_finite_quality_match": 1620,
+    "lk_finite_cadenceno_match": 1620
+  },
+  "missing_column_observations": [],
+  "protected_v1_files_checked": 23,
+  "protected_v1_mismatches": [],
+  "disk_usage_mb": {
+    "npz": 108.64,
+    "meta_json": 2.56,
+    "manifests_reports": 0.02,
+    "total": 111.23
+  },
+  "issue_count": 0,
+  "issues": []
+}

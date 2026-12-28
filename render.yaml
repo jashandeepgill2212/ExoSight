@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: exosight-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: >-
+      pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.1,<3.0"
+      && pip install --no-cache-dir -r requirements-deploy.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.8"
+      - key: ENABLE_LIGHTCURVE_LAB
+        value: "false"
+      - key: FREE_TIER_MODE
+        value: "true"
+      # Set this in the Render dashboard to your exact Vercel HTTPS origin
+      # (no trailing slash, no wildcard). Example: https://your-app.vercel.app
+      - key: CORS_ORIGINS
+        sync: false

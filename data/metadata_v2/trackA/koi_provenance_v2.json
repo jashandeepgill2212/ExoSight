@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "track": "Track A",
+  "purpose": "Matched-data v1-compatible provenance record (Stage 1). No v1 files modified.",
+  "created_at_utc": "2026-12-27T08:47:04.273639+00:00",
+  "catalogue": {
+    "filename": "data/raw/koi_catalog.csv",
+    "sha256": "D5B59E564C36806391D940F37434628603B619F02130C27648BA36584C7A1071",
+    "file_size_bytes": 651743,
+    "row_count": 9564,
+    "columns": [
+      "kepid",
+      "kepoi_name",
+      "koi_disposition",
+      "koi_period",
+      "koi_time0bk",
+      "koi_duration",
+      "koi_depth"
+    ],
+    "source_name": "NASA Exoplanet Archive - Kepler Objects of Interest (KOI) Cumulative Table",
+    "source_table": "cumulative",
+    "source_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid%2Ckepoi_name%2Ckoi_disposition%2Ckoi_period%2Ckoi_time0bk%2Ckoi_duration%2Ckoi_depth+from+cumulative&format=csv",
+    "decoded_tap_query": "select kepid,kepoi_name,koi_disposition,koi_period,koi_time0bk,koi_duration,koi_depth from cumulative",
+    "retrieval_timestamp_utc": "2026-12-26T09:19:01.789459+00:00",
+    "http_status": 200,
+    "content_type": "text/plain",
+    "provenance_source_file": "data/metadata/koi_download_info.json"
+  },
+  "labels": {
+    "label_column_used": "koi_disposition",
+    "label_source_description": "NASA Exoplanet Archive cumulative table archival disposition (incorporating Kepler pipeline vetting plus external follow-up observations, statistical validation, and imaging/centroid analyses; mutable over time).",
+    "binary_mapping": {
+      "CONFIRMED": 1,
+      "FALSE POSITIVE": 0
+    },
+    "excluded_dispositions": [
+      "CANDIDATE"
+    ],
+    "koi_pdisposition_present": false,
+    "koi_pdisposition_note": "Pipeline/Robovetter disposition (koi_pdisposition) is NOT present in data/raw/koi_catalog.csv and must not be conflated with archival koi_disposition.",
+    "dr25_koi_table_present_locally": false,
+    "dr25_label_agreement_status": "unknown",
+    "release_alignment_status": "unverified_cumulative_vs_dr25",
+    "dr25_alignment_warning": "Light curves are frozen Kepler DR25 (DATA_REL=25), while labels and ephemerides come from the mutable cumulative KOI table. DR25 label/ephemeris alignment has NOT been verified and requires a separately approved q1_q17_dr25_koi comparison task."
+  },
+  "lightcurves": {
+    "data_release": "DR25",
+    "fits_data_rel_header": 25,
+    "source_backends_used": [
+      "stsci_s3_public"
+    ],
+    "observation_count": 1620,
+    "time_format": "bkjd (BJD - 2454833.0)",
+    "download_summary_file": "data/metadata/lightcurve_download_summary.json",
+    "download_manifest_file": "data/metadata/lightcurve_download_manifest.csv",
+    "extraction_quality_bitmask_note": "Existing v1 NPZ files were extracted via lightkurve.read() default quality_bitmask='default' (1130799), stripping 401,009 raw FITS cadences before Phase 4. Original raw FITS files under data/raw/lightcurves/fits/ remain unmodified."
+  },
+  "geometry_helper": {
+    "module": "ml.training.preprocess_lightcurves",
+    "file_path": "ml/training/preprocess_lightcurves.py",
+    "function": "compute_window_half_width",
+    "signature": "compute_window_half_width(period_days: float, duration_hours: float, cfg: dict[str, Any]) -> float | None",
+    "config_constant": "DEFAULT_CONFIG",
+    "relevant_config_params": {
+      "window_half_width_durations": 4.0,
+      "min_window_half_width_days": 0.2,
+      "max_window_half_width_period_frac": 0.48,
+      "min_required_half_width_durations": 1.5
+    },
+    "single_source_of_truth_note": "Future v2 target selection and preprocessing must import and call this exact helper rather than duplicating the geometry formula."
+  },
+  "v1_reference_hashes_sha256": {
+    "data/raw/koi_catalog.csv": "D5B59E564C36806391D940F37434628603B619F02130C27648BA36584C7A1071",
+    "data/metadata/koi_download_info.json": "18F0F831C26E22281C31BA935E02225820F37B6096153FCE950E6EF592232AB8",
+    "data/metadata/koi_dataset_report.json": "73185A505D3633B9A8DF7FEEDB388CF70081F7672E92C1E3C2876C1C6EFEBD90",
+    "data/metadata/pilot_targets.csv": "54DB7CDCC16F2ABE57C5D3A0788E1C1D779E74629CAAA3F0EC6C6460FA75246C",
+    "data/metadata/lightcurve_download_manifest.csv": "BFF2FFBD8F3B3D7DBD4695551FC53D9786A5A0B6382A747C553AE0F5ED95F2E7",
+    "data/metadata/lightcurve_download_summary.json": "FFDD8EB1EFC72BFB547B3BB00486CD6D44398491AF77944965872F0D74E004BE",
+    "data/processed/X_train.npy": "690D9564C6634D2D749EDC40BDB83E2785617200125E9CD4D2C2BA4927FEA7F2",
+    "data/processed/y_train.npy": "D95B2477BDA0BACAE47F8B99B652DECBBA1487BEA765DF113D510830BA404C84",
+    "data/processed/X_val.npy": "67742E42BA7DB6F01C6AE5805E073AA3EFFBF65026B626F5EFDFE959F14A796B",
+    "data/processed/y_val.npy": "FA04124BC3078E3B510D18317D9DD792E524AA33E9D0C812E658F81CE5BC1D71",
+    "data/processed/X_test.npy": "8C8B7CFA7510C1B604C0BEC9A741140BD72137ED004AD43775DDFE655047CB9A",
+    "data/processed/y_test.npy": "1B336CF270DC221AF26672564A0DF98630707EFF8CB847F3C4A8556D08912E86",
+    "data/processed/train_metadata.csv": "279336A3089E6EF044EDF9A355643F24AA12F5C41EE717AA415C168FB8A15592",
+    "data/processed/val_metadata.csv": "A1DC047AD9A81A9881E404AA204CF14D12C055EC3C2A81D64022F9BA312DC378",
+    "data/processed/test_metadata.csv": "D31C9CF02171619C5372F9DDF2927BA21D68462DC9C6D4FE10A7CB8CD15E5C8A",
+    "data/processed/preprocessing_config.json": "26076E9D02ECF3D5294C9096A53B3F4381F8BE2A3BDAD698B13153E1627ACED3",
+    "data/processed/preprocessing_report.json": "18905E5E0C76098E5FFB4E3A1952C31F230AE41FB6C7EEF35051463176F18113",
+    "ml/checkpoints/best_cnn_model.pt": "2952FEE5D6432899D26914A2BB5C6B552707C37DC6C478BCF8B2E686BF581C22",
+    "ml/checkpoints/model_config.json": "02FDDF2C7916EB7A9921FB07EB2A9ECFBB831EF9E1F21CC9C7045E49AD69D418",
+    "ml/checkpoints/training_history.json": "624F6023C03A0100E59ACB47E27D0EC5DD5E955C47E4C93965AAC2575994907F",
+    "ml/evaluation/evaluation_report.json": "D43ACE08D934D7BC2801BF6CE8D32ED9E610469CCFAE1293854D7F516743FB04",
+    "ml/evaluation/test_window_predictions.csv": "E977F304A7A37F32E9EDFF055DF219FD53E1A95FF8D8D46E032615B0BF18592A",
+    "ml/evaluation/test_target_predictions.csv": "4E8C4884C94C2BAB05B8D0BC15F2535FBCD83C36C569AAB5A8DD3CB09EBF7FCB"
+  },
+  "unavailable_or_unknown_fields": [
+    "q1_q17_dr25_koi_snapshot_sha256",
+    "koi_pdisposition_agreement_matrix",
+    "dr25_ephemeris_delta_summary",
+    "archive_database_internal_snapshot_id"
+  ]
+}

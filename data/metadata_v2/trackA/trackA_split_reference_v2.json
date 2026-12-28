@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "track": "Track A",
+  "created_at_utc": "2026-12-27T08:47:04.273639+00:00",
+  "description": "Read-only reference snapshot of exact v1 pilot target counts and kepid split assignments locked for future Track A matched-data v2 preprocessing.",
+  "source_pilot_csv": "data/metadata/pilot_targets.csv",
+  "source_split_metadata": [
+    "data/processed/train_metadata.csv",
+    "data/processed/val_metadata.csv",
+    "data/processed/test_metadata.csv"
+  ],
+  "counts": {
+    "original_pilot_targets": 100,
+    "usable_targets": 99,
+    "excluded_targets": 1,
+    "train_targets": 69,
+    "train_confirmed": 35,
+    "train_false_positive": 34,
+    "train_windows_v1": 1496,
+    "val_targets": 15,
+    "val_confirmed": 8,
+    "val_false_positive": 7,
+    "val_windows_v1": 326,
+    "test_targets": 15,
+    "test_confirmed": 7,
+    "test_false_positive": 8,
+    "test_windows_v1": 353
+  },
+  "excluded": [
+    {
+      "kepid": 8367298,
+      "kepoi_name": "K07025.01",
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 5.1348689,
+      "koi_time0bk": 134.236,
+      "koi_duration": 48.69,
+      "koi_depth": 115.8,
+      "reason": "window_geometry_invalid_for_period_duration"
+    }
+  ],
+  "split_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "train_kepids": [
+    1995732, 3102024, 3118797, 3348090, 3438975, 3442054, 3542222, 4249725, 4278221,
+    5003117, 5216727, 5529643, 5562090, 5774349, 5794379, 5938970, 5963591, 5982353,
+    6428700, 6525196, 6607357, 6627507, 6681546, 6786037, 6889235, 7121885, 7287995,
+    7538434, 7690844, 7778767, 7869917, 7886329, 7950775, 8009350, 8019043, 8041216,
+    8292840, 8296467, 8611344, 8733898, 8826168, 9405595, 9451521, 9473078, 9541144,
+    9579072, 9593759, 9827149, 9839821, 9886221, 9963524, 9965957, 10022908, 10026502,
+    10264202, 10407482, 10489206, 10518424, 10662202, 10736179, 10905641, 11189311,
+    11254382, 11442793, 11546211, 11599038, 11601584, 11812062, 11970288
+  ],
+  "val_kepids": [
+    3117046, 4275721, 5298620, 5301750, 6060203, 6755944, 6866251, 7362632,
+    8073705, 8179747, 8505670, 9655792, 9941387, 9956082, 10676014
+  ],
+  "test_kepids": [
+    3839488, 3848665, 4832837, 5436502, 5438757, 6032517, 7025846, 7373877,
+    7626370, 9872831, 9913798, 10063044, 10549576, 11551692, 11975363
+  ]
+}

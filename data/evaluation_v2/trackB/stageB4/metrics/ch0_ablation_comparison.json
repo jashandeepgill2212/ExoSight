@@ -1,0 +1,379 @@
+{
+  "protocol_id": "ExoSight-TrackB-v2.0.1-FROZEN",
+  "ablation_scope": "Option 1 \u2014 default_policyB only (in-memory X[:, 1, :] = 0.0; stored B3 tensors unmodified)",
+  "cnn_ch0_ch1": {
+    "accuracy": {
+      "mean": 0.84,
+      "std_ddof1": 0.0398,
+      "min": 0.7778,
+      "max": 0.8889,
+      "n_seeds": 5
+    },
+    "precision": {
+      "mean": 0.8276,
+      "std_ddof1": 0.0691,
+      "min": 0.7241,
+      "max": 0.9091,
+      "n_seeds": 5
+    },
+    "recall": {
+      "mean": 0.8783,
+      "std_ddof1": 0.0364,
+      "min": 0.8261,
+      "max": 0.913,
+      "n_seeds": 5
+    },
+    "f1": {
+      "mean": 0.8498,
+      "std_ddof1": 0.0291,
+      "min": 0.8077,
+      "max": 0.8889,
+      "n_seeds": 5
+    },
+    "specificity": {
+      "mean": 0.8,
+      "std_ddof1": 0.1046,
+      "min": 0.6364,
+      "max": 0.9091,
+      "n_seeds": 5
+    },
+    "roc_auc": {
+      "mean": 0.913,
+      "std_ddof1": 0.0122,
+      "min": 0.8992,
+      "max": 0.9328,
+      "n_seeds": 5
+    },
+    "pr_auc": {
+      "mean": 0.9104,
+      "std_ddof1": 0.0138,
+      "min": 0.8943,
+      "max": 0.9319,
+      "n_seeds": 5
+    },
+    "brier_score": {
+      "mean": 0.1342,
+      "std_ddof1": 0.0023,
+      "min": 0.1309,
+      "max": 0.136,
+      "n_seeds": 5
+    },
+    "log_loss": {
+      "mean": 0.4114,
+      "std_ddof1": 0.0076,
+      "min": 0.4031,
+      "max": 0.4198,
+      "n_seeds": 5
+    },
+    "balanced_cohort_ppv": {
+      "mean": 0.8276,
+      "std_ddof1": 0.0691,
+      "min": 0.7241,
+      "max": 0.9091,
+      "n_seeds": 5
+    },
+    "balanced_cohort_npv": {
+      "mean": 0.8645,
+      "std_ddof1": 0.0254,
+      "min": 0.8261,
+      "max": 0.8947,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_ppv_3044": {
+      "mean": 0.6742,
+      "std_ddof1": 0.1054,
+      "min": 0.5236,
+      "max": 0.8072,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_npv_3044": {
+      "mean": 0.9383,
+      "std_ddof1": 0.0126,
+      "min": 0.919,
+      "max": 0.9531,
+      "n_seeds": 5
+    }
+  },
+  "cnn_ch0_only": {
+    "accuracy": {
+      "mean": 0.8933,
+      "std_ddof1": 0.029,
+      "min": 0.8444,
+      "max": 0.9111,
+      "n_seeds": 5
+    },
+    "precision": {
+      "mean": 0.8823,
+      "std_ddof1": 0.0184,
+      "min": 0.8636,
+      "max": 0.913,
+      "n_seeds": 5
+    },
+    "recall": {
+      "mean": 0.913,
+      "std_ddof1": 0.0532,
+      "min": 0.8261,
+      "max": 0.9565,
+      "n_seeds": 5
+    },
+    "f1": {
+      "mean": 0.8969,
+      "std_ddof1": 0.0308,
+      "min": 0.8444,
+      "max": 0.9167,
+      "n_seeds": 5
+    },
+    "specificity": {
+      "mean": 0.8727,
+      "std_ddof1": 0.0203,
+      "min": 0.8636,
+      "max": 0.9091,
+      "n_seeds": 5
+    },
+    "roc_auc": {
+      "mean": 0.9403,
+      "std_ddof1": 0.0163,
+      "min": 0.9229,
+      "max": 0.9605,
+      "n_seeds": 5
+    },
+    "pr_auc": {
+      "mean": 0.9342,
+      "std_ddof1": 0.0211,
+      "min": 0.9077,
+      "max": 0.9579,
+      "n_seeds": 5
+    },
+    "brier_score": {
+      "mean": 0.1192,
+      "std_ddof1": 0.0046,
+      "min": 0.1147,
+      "max": 0.124,
+      "n_seeds": 5
+    },
+    "log_loss": {
+      "mean": 0.3811,
+      "std_ddof1": 0.0115,
+      "min": 0.3682,
+      "max": 0.3965,
+      "n_seeds": 5
+    },
+    "balanced_cohort_ppv": {
+      "mean": 0.8823,
+      "std_ddof1": 0.0184,
+      "min": 0.8636,
+      "max": 0.913,
+      "n_seeds": 5
+    },
+    "balanced_cohort_npv": {
+      "mean": 0.908,
+      "std_ddof1": 0.0506,
+      "min": 0.8261,
+      "max": 0.95,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_ppv_3044": {
+      "mean": 0.759,
+      "std_ddof1": 0.0332,
+      "min": 0.7261,
+      "max": 0.8147,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_npv_3044": {
+      "mean": 0.9587,
+      "std_ddof1": 0.0243,
+      "min": 0.919,
+      "max": 0.9784,
+      "n_seeds": 5
+    }
+  },
+  "cnn_delta_roc_auc_mean": 0.0273,
+  "logreg_ch0_ch1": {
+    "accuracy": {
+      "mean": 0.7778,
+      "std_ddof1": 0.0,
+      "min": 0.7778,
+      "max": 0.7778,
+      "n_seeds": 5
+    },
+    "precision": {
+      "mean": 0.7097,
+      "std_ddof1": 0.0,
+      "min": 0.7097,
+      "max": 0.7097,
+      "n_seeds": 5
+    },
+    "recall": {
+      "mean": 0.9565,
+      "std_ddof1": 0.0,
+      "min": 0.9565,
+      "max": 0.9565,
+      "n_seeds": 5
+    },
+    "f1": {
+      "mean": 0.8148,
+      "std_ddof1": 0.0,
+      "min": 0.8148,
+      "max": 0.8148,
+      "n_seeds": 5
+    },
+    "specificity": {
+      "mean": 0.5909,
+      "std_ddof1": 0.0,
+      "min": 0.5909,
+      "max": 0.5909,
+      "n_seeds": 5
+    },
+    "roc_auc": {
+      "mean": 0.8696,
+      "std_ddof1": 0.0,
+      "min": 0.8696,
+      "max": 0.8696,
+      "n_seeds": 5
+    },
+    "pr_auc": {
+      "mean": 0.8588,
+      "std_ddof1": 0.0,
+      "min": 0.8588,
+      "max": 0.8588,
+      "n_seeds": 5
+    },
+    "brier_score": {
+      "mean": 0.1521,
+      "std_ddof1": 0.0,
+      "min": 0.1521,
+      "max": 0.1521,
+      "n_seeds": 5
+    },
+    "log_loss": {
+      "mean": 0.4642,
+      "std_ddof1": 0.0,
+      "min": 0.4642,
+      "max": 0.4642,
+      "n_seeds": 5
+    },
+    "balanced_cohort_ppv": {
+      "mean": 0.7097,
+      "std_ddof1": 0.0,
+      "min": 0.7097,
+      "max": 0.7097,
+      "n_seeds": 5
+    },
+    "balanced_cohort_npv": {
+      "mean": 0.9286,
+      "std_ddof1": 0.0,
+      "min": 0.9286,
+      "max": 0.9286,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_ppv_3044": {
+      "mean": 0.5058,
+      "std_ddof1": 0.0,
+      "min": 0.5058,
+      "max": 0.5058,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_npv_3044": {
+      "mean": 0.9688,
+      "std_ddof1": 0.0,
+      "min": 0.9688,
+      "max": 0.9688,
+      "n_seeds": 5
+    }
+  },
+  "logreg_ch0_only": {
+    "accuracy": {
+      "mean": 0.8222,
+      "std_ddof1": 0.0,
+      "min": 0.8222,
+      "max": 0.8222,
+      "n_seeds": 5
+    },
+    "precision": {
+      "mean": 0.7586,
+      "std_ddof1": 0.0,
+      "min": 0.7586,
+      "max": 0.7586,
+      "n_seeds": 5
+    },
+    "recall": {
+      "mean": 0.9565,
+      "std_ddof1": 0.0,
+      "min": 0.9565,
+      "max": 0.9565,
+      "n_seeds": 5
+    },
+    "f1": {
+      "mean": 0.8462,
+      "std_ddof1": 0.0,
+      "min": 0.8462,
+      "max": 0.8462,
+      "n_seeds": 5
+    },
+    "specificity": {
+      "mean": 0.6818,
+      "std_ddof1": 0.0,
+      "min": 0.6818,
+      "max": 0.6818,
+      "n_seeds": 5
+    },
+    "roc_auc": {
+      "mean": 0.9111,
+      "std_ddof1": 0.0,
+      "min": 0.9111,
+      "max": 0.9111,
+      "n_seeds": 5
+    },
+    "pr_auc": {
+      "mean": 0.9144,
+      "std_ddof1": 0.0,
+      "min": 0.9144,
+      "max": 0.9144,
+      "n_seeds": 5
+    },
+    "brier_score": {
+      "mean": 0.1466,
+      "std_ddof1": 0.0,
+      "min": 0.1466,
+      "max": 0.1466,
+      "n_seeds": 5
+    },
+    "log_loss": {
+      "mean": 0.4614,
+      "std_ddof1": 0.0,
+      "min": 0.4614,
+      "max": 0.4614,
+      "n_seeds": 5
+    },
+    "balanced_cohort_ppv": {
+      "mean": 0.7586,
+      "std_ddof1": 0.0,
+      "min": 0.7586,
+      "max": 0.7586,
+      "n_seeds": 5
+    },
+    "balanced_cohort_npv": {
+      "mean": 0.9375,
+      "std_ddof1": 0.0,
+      "min": 0.9375,
+      "max": 0.9375,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_ppv_3044": {
+      "mean": 0.5682,
+      "std_ddof1": 0.0,
+      "min": 0.5682,
+      "max": 0.5682,
+      "n_seeds": 5
+    },
+    "prevalence_adjusted_npv_3044": {
+      "mean": 0.9728,
+      "std_ddof1": 0.0,
+      "min": 0.9728,
+      "max": 0.9728,
+      "n_seeds": 5
+    }
+  },
+  "logreg_delta_roc_auc_mean": 0.0415,
+  "note": "Evaluates how much discrimination relies on channel 1 (log-depth amplitude) vs. channel 0 (normalized transit shape)."
+}

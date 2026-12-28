@@ -1,0 +1,61 @@
+{
+  "architecture": "ExoplanetCNN1D",
+  "layers": [
+    "Conv1d(2->32, k=5, pad=2) + ReLU + MaxPool1d(2)",
+    "Conv1d(32->64, k=5, pad=2) + ReLU + MaxPool1d(2)",
+    "Conv1d(64->128, k=3, pad=1) + ReLU",
+    "AdaptiveAvgPool1d(1) + Flatten",
+    "Linear(128->64) + ReLU + Dropout(0.3) + Linear(64->1)"
+  ],
+  "parameter_counts": {
+    "total": 43681,
+    "trainable": 43681
+  },
+  "in_channels": 2,
+  "seq_length": 101,
+  "channels": [
+    "ch0_shape_normalized_flux",
+    "ch1_signed_log_relative_flux"
+  ],
+  "class_mapping": {
+    "0": "FALSE POSITIVE",
+    "1": "CONFIRMED"
+  },
+  "classification_threshold": 0.5,
+  "dropout": 0.3,
+  "training": {
+    "optimizer": "Adam",
+    "loss": "BCEWithLogitsLoss",
+    "pos_weight_used": false,
+    "pos_weight_value": 1.0,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "epochs_completed": 71,
+    "early_stopping_patience": 15,
+    "lr_scheduler": "ReduceLROnPlateau(factor=0.5, patience=6, min_lr=1e-6)",
+    "random_seed": 42,
+    "device": "cpu",
+    "training_duration_seconds": 10.76
+  },
+  "best_checkpoint": {
+    "path": "ml/checkpoints/best_cnn_model.pt",
+    "best_epoch": 56,
+    "train_loss": 0.287239,
+    "train_metrics": {
+      "accuracy": 0.847594,
+      "precision": 0.84229,
+      "recall": 0.885749,
+      "f1": 0.863473
+    },
+    "val_loss": 0.41549,
+    "val_metrics": {
+      "accuracy": 0.773006,
+      "precision": 0.83871,
+      "recall": 0.78,
+      "f1": 0.80829
+    }
+  },
+  "saved_at_utc": "2026-12-26T10:29:39.912142+00:00"
+}

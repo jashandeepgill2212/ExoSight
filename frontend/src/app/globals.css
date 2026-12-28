@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #02050c;
+    color: #e2e8f0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 68% 12%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 44% at 18% 22%, rgba(99, 102, 241, 0.12), transparent 58%),
+      radial-gradient(ellipse 55% 40% at 84% 72%, rgba(139, 92, 246, 0.10), transparent 62%),
+      radial-gradient(ellipse 70% 45% at 12% 85%, rgba(14, 165, 233, 0.08), transparent 62%),
+      linear-gradient(180deg, #02050c 0%, #050a18 52%, #02050c 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipeline-flow-line {
+  animation: flowDash 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-flow-line {
+    animation: none;
+  }
+}
+
+@layer components {
+  .sci-card {
+    @apply rounded-2xl border border-white/[0.09] bg-[#070d1d]/70 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-colors duration-200;
+  }
+
+  .sci-card-hover {
+    @apply sci-card hover:border-cosmos-cyan/35 hover:bg-[#0b152c]/80;
+  }
+
+  .sci-card-subtle {
+    @apply rounded-xl border border-white/[0.07] bg-black/35;
+  }
+
+  .sci-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide;
+  }
+
+  .sci-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-400 via-cyan-300 to-sky-300 px-6 py-2.5 text-sm font-semibold text-space-950 shadow-[0_0_28px_rgba(56,189,248,0.28)] transition duration-200 hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan motion-reduce:transition-none;
+  }
+
+  .sci-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.05] px-6 py-2.5 text-sm font-medium text-slate-100 backdrop-blur-md transition duration-200 hover:border-cosmos-cyan/45 hover:bg-white/[0.10] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan motion-reduce:transition-none;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-sky-200 to-violet-300 bg-clip-text text-transparent;
+  }
+
+  .planet-horizon-accent {
+    background: radial-gradient(
+      circle at 70% 35%,
+      rgba(56, 189, 248, 0.28) 0%,
+      rgba(59, 130, 246, 0.14) 24%,
+      rgba(88, 28, 135, 0.08) 46%,
+      transparent 68%
+    );
+  }
+}

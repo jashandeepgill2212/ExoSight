@@ -1,0 +1,31 @@
+# ==============================================================================
+# ExoSight — Slimmed Production Deployment Requirements (Render Free Profile)
+# Target Python: 3.11.8 (Linux x86_64)
+#
+# Profile: ENABLE_LIGHTCURVE_LAB=false, FREE_TIER_MODE=true
+# Excludes dev/test/plotting/offline-data libraries NOT imported at runtime:
+#   plotly, matplotlib, scikit-learn, scipy, astropy, lightkurve,
+#   requests, python-dotenv, python-multipart, pytest, httpx
+#
+# CPU-ONLY PYTORCH INSTALLATION:
+#   Install torch FIRST from PyTorch's CPU wheel index so pip never substitutes
+#   a multi-GB CUDA wheel from PyPI (see render.yaml buildCommand):
+#     pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.1,<3.0"
+#     pip install --no-cache-dir -r requirements-deploy.txt
+#
+# NOTE: Original requirements.txt remains unchanged for full local dev/research.
+# ==============================================================================
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- Deep Learning (CPU-only inference & native PyTorch XAI) ---
+torch>=2.1,<3.0
+
+# --- Core Runtime Data & Numerical Math ---
+numpy>=1.24,<3.0
+pandas>=2.0,<3.0
+
+# --- FastAPI Production Server ---
+fastapi>=0.110,<1.0
+uvicorn>=0.27,<1.0
+pydantic>=2.5,<3.0

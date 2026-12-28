@@ -1,0 +1,377 @@
+{
+  "arm_tag": "primary_logreg_default_policyA_s123",
+  "protocol_id": "ExoSight-TrackB-v2.0.1-FROZEN",
+  "model": "LogisticRegression",
+  "config_name": "default_policyA",
+  "input_mode": "ch0_ch1",
+  "seed": 123,
+  "status": "ok",
+  "threshold": 0.5,
+  "window_pred_path": "data/evaluation_v2/trackB/stageB4/predictions/primary_logreg_default_policyA_s123_window_preds.csv",
+  "target_pred_path": "data/evaluation_v2/trackB/stageB4/predictions/primary_logreg_default_policyA_s123_target_preds.csv",
+  "val_window_metrics": {
+    "n_samples": 1019,
+    "n_confirmed": 541,
+    "n_false_positive": 478,
+    "threshold": 0.5,
+    "accuracy": 0.691855,
+    "precision": 0.659187,
+    "recall": 0.868762,
+    "f1": 0.749601,
+    "specificity": 0.491632,
+    "roc_auc": 0.747972,
+    "pr_auc": 0.737061,
+    "brier_score": 0.198228,
+    "log_loss": 0.573175,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 235,
+    "fp": 243,
+    "fn": 71,
+    "tp": 470,
+    "confusion_matrix": [
+      [
+        235,
+        243
+      ],
+      [
+        71,
+        470
+      ]
+    ],
+    "balanced_cohort_ppv": 0.659187,
+    "balanced_cohort_npv": 0.767974,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.42791,
+    "prevalence_adjusted_npv_3044": 0.895384
+  },
+  "val_target_metrics_mean": {
+    "n_samples": 45,
+    "n_confirmed": 22,
+    "n_false_positive": 23,
+    "threshold": 0.5,
+    "accuracy": 0.688889,
+    "precision": 0.611111,
+    "recall": 1.0,
+    "f1": 0.758621,
+    "specificity": 0.391304,
+    "roc_auc": 0.747036,
+    "pr_auc": 0.676268,
+    "brier_score": 0.204108,
+    "log_loss": 0.594593,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 9,
+    "fp": 14,
+    "fn": 0,
+    "tp": 22,
+    "confusion_matrix": [
+      [
+        9,
+        14
+      ],
+      [
+        0,
+        22
+      ]
+    ],
+    "balanced_cohort_ppv": 0.611111,
+    "balanced_cohort_npv": 1.0,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.418287,
+    "prevalence_adjusted_npv_3044": 1.0
+  },
+  "test_target_metrics_mean_primary": {
+    "n_samples": 45,
+    "n_confirmed": 23,
+    "n_false_positive": 22,
+    "threshold": 0.5,
+    "accuracy": 0.777778,
+    "precision": 0.709677,
+    "recall": 0.956522,
+    "f1": 0.814815,
+    "specificity": 0.590909,
+    "roc_auc": 0.86166,
+    "pr_auc": 0.848375,
+    "brier_score": 0.153709,
+    "log_loss": 0.467703,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 13,
+    "fp": 9,
+    "fn": 1,
+    "tp": 22,
+    "confusion_matrix": [
+      [
+        13,
+        9
+      ],
+      [
+        1,
+        22
+      ]
+    ],
+    "balanced_cohort_ppv": 0.709677,
+    "balanced_cohort_npv": 0.928571,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.50578,
+    "prevalence_adjusted_npv_3044": 0.9688
+  },
+  "test_target_metrics_median_secondary": {
+    "n_samples": 45,
+    "n_confirmed": 23,
+    "n_false_positive": 22,
+    "threshold": 0.5,
+    "accuracy": 0.822222,
+    "precision": 0.741935,
+    "recall": 1.0,
+    "f1": 0.851852,
+    "specificity": 0.636364,
+    "roc_auc": 0.867589,
+    "pr_auc": 0.855798,
+    "brier_score": 0.151439,
+    "log_loss": 0.461437,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 14,
+    "fp": 8,
+    "fn": 0,
+    "tp": 23,
+    "confusion_matrix": [
+      [
+        14,
+        8
+      ],
+      [
+        0,
+        23
+      ]
+    ],
+    "balanced_cohort_ppv": 0.741935,
+    "balanced_cohort_npv": 1.0,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.546206,
+    "prevalence_adjusted_npv_3044": 1.0
+  },
+  "test_window_metrics_correlated_secondary": {
+    "n_samples": 1069,
+    "n_confirmed": 562,
+    "n_false_positive": 507,
+    "threshold": 0.5,
+    "accuracy": 0.758653,
+    "precision": 0.725519,
+    "recall": 0.870107,
+    "f1": 0.791262,
+    "specificity": 0.635108,
+    "roc_auc": 0.814638,
+    "pr_auc": 0.793208,
+    "brier_score": 0.168352,
+    "log_loss": 0.501239,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 322,
+    "fp": 185,
+    "fn": 73,
+    "tp": 489,
+    "confusion_matrix": [
+      [
+        322,
+        185
+      ],
+      [
+        73,
+        489
+      ]
+    ],
+    "balanced_cohort_ppv": 0.725519,
+    "balanced_cohort_npv": 0.81519,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.510691,
+    "prevalence_adjusted_npv_3044": 0.917838
+  },
+  "test_single_koi_exploratory_n37": {
+    "n_samples": 37,
+    "n_confirmed": 15,
+    "n_false_positive": 22,
+    "threshold": 0.5,
+    "accuracy": 0.72973,
+    "precision": 0.608696,
+    "recall": 0.933333,
+    "f1": 0.736842,
+    "specificity": 0.590909,
+    "roc_auc": 0.842424,
+    "pr_auc": 0.770649,
+    "brier_score": 0.165475,
+    "log_loss": 0.489206,
+    "log_loss_clip_eps": 1e-15,
+    "tn": 13,
+    "fp": 9,
+    "fn": 1,
+    "tp": 14,
+    "confusion_matrix": [
+      [
+        13,
+        9
+      ],
+      [
+        1,
+        14
+      ]
+    ],
+    "balanced_cohort_ppv": 0.608696,
+    "balanced_cohort_npv": 0.928571,
+    "eligible_cohort_prevalence_pi": 0.304439,
+    "eligible_cohort_prevalence_label": "30.44% (1,879 / 6,172 eligible source cohort \u2014 NOT real-world prevalence)",
+    "prevalence_adjusted_ppv_3044": 0.499645,
+    "prevalence_adjusted_npv_3044": 0.952943,
+    "diagnostic_note": "EXPLORATORY small-sample single-KOI test diagnostic (n=37: 15C, 22FP)."
+  },
+  "calibration_summary": {
+    "target_ece_5bins": 0.100856,
+    "target_brier": 0.153709,
+    "target_log_loss": 0.467703,
+    "window_ece_10bins": 0.037542,
+    "window_brier": 0.168352,
+    "window_log_loss": 0.501239
+  },
+  "cluster_bootstrap_95_ci": {
+    "method": "target-grouped KIC cluster bootstrap (with replacement, percentile 2.5/97.5)",
+    "conditional_note": "Per-seed bootstrap CIs are conditional on that fitted model seed and reflect finite test-star sampling uncertainty only \u2014 NOT cross-seed training variance.",
+    "bootstrap_seed": 42,
+    "n_replicates_requested": 2000,
+    "n_independent_targets": 45,
+    "n_single_class_replicates": 0,
+    "target_level_mean_prob": {
+      "accuracy": {
+        "ci_95": [
+          0.6444,
+          0.8889
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "precision": {
+        "ci_95": [
+          0.5416,
+          0.8696
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "recall": {
+        "ci_95": [
+          0.8571,
+          1.0
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "f1": {
+        "ci_95": [
+          0.6818,
+          0.9167
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "specificity": {
+        "ci_95": [
+          0.381,
+          0.8
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "roc_auc": {
+        "ci_95": [
+          0.738,
+          0.9643
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "pr_auc": {
+        "ci_95": [
+          0.6899,
+          0.9723
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "brier_score": {
+        "ci_95": [
+          0.1104,
+          0.1985
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "log_loss": {
+        "ci_95": [
+          0.366,
+          0.5707
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      }
+    },
+    "window_level_correlated": {
+      "accuracy": {
+        "ci_95": [
+          0.6639,
+          0.8501
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "f1": {
+        "ci_95": [
+          0.679,
+          0.8771
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "roc_auc": {
+        "ci_95": [
+          0.711,
+          0.9075
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "pr_auc": {
+        "ci_95": [
+          0.6301,
+          0.9189
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "brier_score": {
+        "ci_95": [
+          0.1231,
+          0.2144
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      },
+      "log_loss": {
+        "ci_95": [
+          0.3911,
+          0.6111
+        ],
+        "n_valid_replicates": 2000,
+        "n_skipped_replicates": 0
+      }
+    }
+  },
+  "n_features": 28,
+  "C": 1.0,
+  "solver": "lbfgs",
+  "max_iter": 1000,
+  "scaler": "StandardScaler (fit on train only)",
+  "determinism_note": "sklearn LogisticRegression(solver='lbfgs') is deterministic and ignores random_state; identical outputs across seeds are expected.",
+  "training_duration_seconds": 0.131,
+  "ch1_features_all_zero_std_in_train": false
+}

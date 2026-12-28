@@ -1,0 +1,43 @@
+{
+  "random_seed": 42,
+  "time_system": "bkjd (BJD - 2454833.0)",
+  "flux_column": "pdcsap_flux",
+  "quality_bitmask_name": "KeplerQualityFlags.DEFAULT_BITMASK",
+  "quality_bitmask_value": 1130799,
+  "positive_outlier_sigma": 5.0,
+  "isolated_negative_glitch_sigma": 10.0,
+  "isolated_neighbor_max_sigma": 3.0,
+  "isolated_neighbor_max_dt_days": 0.05,
+  "min_clean_cadences_per_target": 500,
+  "window_half_width_durations": 4.0,
+  "min_window_half_width_days": 0.2,
+  "max_window_half_width_period_frac": 0.48,
+  "min_required_half_width_durations": 1.5,
+  "oot_exclusion_durations": 0.75,
+  "oot_fallback_exclusion_durations": 0.55,
+  "min_oot_cadences": 8,
+  "min_in_transit_cadences": 2,
+  "min_in_transit_coverage_frac": 0.5,
+  "min_window_coverage_frac": 0.7,
+  "min_window_total_cadences": 10,
+  "max_internal_gap_days": 0.12,
+  "max_edge_gap_days": 0.1,
+  "max_windows_per_target": 25,
+  "fixed_length_bins": 101,
+  "channels": [
+    "ch0_shape_normalized_flux",
+    "ch1_signed_log_relative_flux"
+  ],
+  "shape_clip_abs": 3.0,
+  "log_depth_scale_factor": 10000.0,
+  "log_depth_divisor": 10.0,
+  "label_map": {
+    "CONFIRMED": 1,
+    "FALSE POSITIVE": 0
+  },
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  }
+}

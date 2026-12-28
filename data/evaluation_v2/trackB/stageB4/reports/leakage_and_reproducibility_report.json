@@ -1,0 +1,285 @@
+{
+  "protocol_id": "ExoSight-TrackB-v2.0.1-FROZEN",
+  "test_set_firewall_verified": true,
+  "test_set_used_for": "final evaluation of saved validation-selected checkpoints and train-fitted pipelines ONLY",
+  "scaler_fit_on_train_only": true,
+  "ch0_ablation_b3_tensors_modified": false,
+  "ch0_ablation_lr_features_regenerated_from_ch0_only": true,
+  "logreg_lbfgs_determinism_check": {
+    "primary_logreg|default_policyA": {
+      "all_5_seeds_identical_roc_auc": true,
+      "values": [
+        0.86166,
+        0.86166,
+        0.86166,
+        0.86166,
+        0.86166
+      ]
+    },
+    "primary_logreg|default_policyB": {
+      "all_5_seeds_identical_roc_auc": true,
+      "values": [
+        0.869565,
+        0.869565,
+        0.869565,
+        0.869565,
+        0.869565
+      ]
+    },
+    "primary_logreg|hard_policyB": {
+      "all_5_seeds_identical_roc_auc": true,
+      "values": [
+        0.857708,
+        0.857708,
+        0.857708,
+        0.857708,
+        0.857708
+      ]
+    },
+    "ch0_logreg|default_policyB": {
+      "all_5_seeds_identical_roc_auc": true,
+      "values": [
+        0.911067,
+        0.911067,
+        0.911067,
+        0.911067,
+        0.911067
+      ]
+    }
+  },
+  "pre_vs_post_hashes_identical": true,
+  "post_training_verification": {
+    "checked_at_utc": "2026-12-27T14:15:00.983341+00:00",
+    "stage_label": "post_training",
+    "protocol_id": "ExoSight-TrackB-v2.0.1-FROZEN",
+    "catalogue_sha256": "D5B59E564C36806391D940F37434628603B619F02130C27648BA36584C7A1071",
+    "b1_hashes_verified": "5/5",
+    "b1_hashes": {
+      "selection_queue_v2.csv": "6E3265ECF05DFE4688DC72D97A8192EE74ED35594F0BA04085499E2C1542C7CD",
+      "trackB_selection_ledger.csv": "0BA75AC94E520A33238F92A3C6B436AD1E61E6604068F218B3500320768DCD13",
+      "trackB_split_reference_v2.json": "9787315C66962E2837B841A4954F2B36BA735C85C6ABBC03D8772A64F666E66B",
+      "trackB_cohort_balance_v2.json": "A78AC251F7ACBE6C1074F94A75B47B1F4CF64E41BEE3F047495D604F84FCAD35",
+      "trackB_selection_manifest_v2.json": "66662E1ED4BD7EF38064586B59452CB4764D12323A24BD7396311AE7A0E4C06A"
+    },
+    "b2_verification": {
+      "status": "PASS",
+      "targets_verified": 300,
+      "issues": 0,
+      "fits_on_disk": 4832,
+      "npz_on_disk": 300
+    },
+    "v1_protected_verified": "23/23",
+    "v1_mismatches": 0,
+    "b3_files_on_disk": 34,
+    "b3_tensor_label_meta_hashes_verified": "27/27",
+    "b3_extra_json_hashes_verified": "7/7",
+    "b3_tensor_hashes": {
+      "default_policyA/X_train.npy": "83A4F89C7CAF46C1750F83A6E285EFFCB7CC8CD13D895D3BDE470DF9C2505C47",
+      "default_policyA/y_train.npy": "242D1DDF80B892509DBF8CCD2D02CA53C083F9EF7940D04248505AE0429EF98B",
+      "default_policyA/train_metadata.csv": "F3EA63769C6A6382DF5CE631D156F0E7640D15C5EAE2956AB632110ADEA5444A",
+      "default_policyA/X_val.npy": "1E9971D1A18E6F3E7DE384DC5887DA3146A784078D9F4F1C3F8921FCD00F0556",
+      "default_policyA/y_val.npy": "0CCE341022E3D2B9A2BA27399455211696512CC8DFA6D65740983AEEEF7CB87F",
+      "default_policyA/val_metadata.csv": "8D1F03C7094C8CD4D06BAAF043E30B6B2D2F0D6F1410E70EB7586B221C49F4DD",
+      "default_policyA/X_test.npy": "C87E8333E38A7A3066C98532AB54A049DB300DE4BCFB4B1432D61B21FF9B2904",
+      "default_policyA/y_test.npy": "244629F3815948CE5C0891F901807E542BD8B414B90E8E354C76FBDE5D5FC62A",
+      "default_policyA/test_metadata.csv": "D458EE100DC602E0582E7CB5ACB0D1022E09CDB65993B1F3B84C02E1346E4CE3",
+      "default_policyB/X_train.npy": "70C3B68F25C50A9F79A21CE9871DE4E5D03BEA1BD8946F22877B4A1DE469236D",
+      "default_policyB/y_train.npy": "D76B2AD7A6480DA1208DA50FCAE80222E2C3F9B67C3FF2CAC78E2ACAC9E5AC16",
+      "default_policyB/train_metadata.csv": "22215A7D9EA09ADE44B5425BE1AA5900ABA366544C44D7B8AC77BBA717A00B4D",
+      "default_policyB/X_val.npy": "F05E901A4E398C9D677CB7A57BA0DC836DE8DE51C39F70988052FE592A36FA2D",
+      "default_policyB/y_val.npy": "0CCE341022E3D2B9A2BA27399455211696512CC8DFA6D65740983AEEEF7CB87F",
+      "default_policyB/val_metadata.csv": "4B175311C7F2EEE25FD6FE441542C4904430EF5DAD793D199FCB623BB33D35C1",
+      "default_policyB/X_test.npy": "0DFB8A38207768CED1AA9D27EA80C9BA86FAAB99CA1674D83D25289F24AB6C8B",
+      "default_policyB/y_test.npy": "244629F3815948CE5C0891F901807E542BD8B414B90E8E354C76FBDE5D5FC62A",
+      "default_policyB/test_metadata.csv": "CC5D73066F5C2C32717AD479F12F75A3DC2AEE23BEDABFB12BC4AC6EF2A00871",
+      "hard_policyB/X_train.npy": "7E46BD9A1DFA452A4A3221F0C89800866BDB6320E09325D0335264DB453D9D39",
+      "hard_policyB/y_train.npy": "DFAF673639147A7B25DC8F56B05F327B215D81717421DF7396C4CF5548BAEDDA",
+      "hard_policyB/train_metadata.csv": "C18735587BEBCF4B98F46F18EE56E318C2A3640D01EB0C6D1A8E86C1AF56253F",
+      "hard_policyB/X_val.npy": "4091B3510C8F877AC04DE2DCE038BAD068C9AFBCB06C1ED766B949DC45DE9F40",
+      "hard_policyB/y_val.npy": "0CCE341022E3D2B9A2BA27399455211696512CC8DFA6D65740983AEEEF7CB87F",
+      "hard_policyB/val_metadata.csv": "581BBFBE63D54898D1EC2F620E5FAFF77FA6C9049642251AF2E4E7B30523AEFB",
+      "hard_policyB/X_test.npy": "9885C72546D3D70640F5412C2D25837A78C1FCD60EEE084DD2065A7AC8527C76",
+      "hard_policyB/y_test.npy": "4F1132BC24A6AE478C69D5284E05FB8A215E289EEE0025F1C8853CBDF736A97C",
+      "hard_policyB/test_metadata.csv": "5778A04EF77255502F1C118B3AC24C8E1D55A38DE2D6EC12561E2E77B75C2CDD"
+    },
+    "b3_extra_json_hashes": {
+      "trackB_stageB3_summary.json": "FADBAC0590E7223C5825FC3EE23C427320DD94E65E3AB53D908DDAB0224473BD",
+      "default_policyA/preprocessing_config_v2.json": "341CE817671C19304C7681C43AD8267AC2806F6CC6CABF9A2EE71F5898BFED5A",
+      "default_policyA/preprocessing_report_v2.json": "6D732B56514D641A4FE4C08E6463F782C047C8E33D891CB150BF87DB0B51056B",
+      "default_policyB/preprocessing_config_v2.json": "1E81B0B793657F1A934BBDAE85CDAEFD6CB9DBB12FC503C11E6C46657B84287C",
+      "default_policyB/preprocessing_report_v2.json": "54C570EFBBEA7F320396C7ECC65A9FDE9BA53C7CB90D5373985E34BCC9B9C494",
+      "hard_policyB/preprocessing_config_v2.json": "F65EAB8807E642508F3F9BB8BA792761BC37AD6D61E22F7957A0A9E119B2331B",
+      "hard_policyB/preprocessing_report_v2.json": "66434920AAC12C075FEC0DD60D7515BE994394F0ECCB7401C0862CC3510265D9"
+    },
+    "population_and_splits": {
+      "default_policyA": {
+        "splits": {
+          "train": {
+            "X_shape": [
+              4738,
+              2,
+              101
+            ],
+            "unique_targets": 209,
+            "confirmed": 105,
+            "false_positive": 104,
+            "single_koi": 169,
+            "multi_koi": 40,
+            "multi_koi_fp": 4
+          },
+          "val": {
+            "X_shape": [
+              1019,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 22,
+            "false_positive": 23,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          },
+          "test": {
+            "X_shape": [
+              1069,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 23,
+            "false_positive": 22,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          }
+        },
+        "rejected_targets": [
+          7117003
+        ]
+      },
+      "default_policyB": {
+        "splits": {
+          "train": {
+            "X_shape": [
+              4732,
+              2,
+              101
+            ],
+            "unique_targets": 209,
+            "confirmed": 105,
+            "false_positive": 104,
+            "single_koi": 169,
+            "multi_koi": 40,
+            "multi_koi_fp": 4
+          },
+          "val": {
+            "X_shape": [
+              1019,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 22,
+            "false_positive": 23,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          },
+          "test": {
+            "X_shape": [
+              1069,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 23,
+            "false_positive": 22,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          }
+        },
+        "rejected_targets": [
+          7117003
+        ]
+      },
+      "hard_policyB": {
+        "splits": {
+          "train": {
+            "X_shape": [
+              4726,
+              2,
+              101
+            ],
+            "unique_targets": 209,
+            "confirmed": 105,
+            "false_positive": 104,
+            "single_koi": 169,
+            "multi_koi": 40,
+            "multi_koi_fp": 4
+          },
+          "val": {
+            "X_shape": [
+              1019,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 22,
+            "false_positive": 23,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          },
+          "test": {
+            "X_shape": [
+              1068,
+              2,
+              101
+            ],
+            "unique_targets": 45,
+            "confirmed": 23,
+            "false_positive": 22,
+            "single_koi": 37,
+            "multi_koi": 8,
+            "multi_koi_fp": 0
+          }
+        },
+        "rejected_targets": [
+          7117003
+        ]
+      }
+    },
+    "mandatory_cohort_facts": {
+      "b2_acquired_targets": 300,
+      "b3_usable_targets": 299,
+      "b2_to_b3_ledger_note": "Immutable B2 ledger marked all 300 targets 'included' with usable_windows=NaN prior to B3; KIC 7117003 subsequently yielded 0 usable windows in B3 and is excluded from the 299-target active cohort.",
+      "rejected_training_target": "KIC 7117003 (K03514.01, FALSE POSITIVE, P=428.32 d, internal_gap=3, left_edge_gap=1)",
+      "multi_koi_fp_stars_all_in_train": [
+        4150611,
+        5816811,
+        6307521,
+        7755741
+      ],
+      "test_set_stars": "45 (23 CONFIRMED, 22 FALSE POSITIVE)",
+      "single_koi_test_diagnostic_stars": "37 (15 CONFIRMED, 22 FALSE POSITIVE; exploratory only)",
+      "label_provenance": "cumulative koi_disposition \u2014 unverified_cumulative_vs_dr25"
+    }
+  },
+  "cohort_and_provenance_caveats": {
+    "b2_acquired_targets": 300,
+    "b3_usable_targets": 299,
+    "b2_to_b3_ledger_note": "Immutable B2 ledger marked all 300 targets 'included' with usable_windows=NaN prior to B3; KIC 7117003 subsequently yielded 0 usable windows in B3 and is excluded from the 299-target active cohort.",
+    "rejected_training_target": "KIC 7117003 (K03514.01, FALSE POSITIVE, P=428.32 d, internal_gap=3, left_edge_gap=1)",
+    "multi_koi_fp_stars_all_in_train": [
+      4150611,
+      5816811,
+      6307521,
+      7755741
+    ],
+    "test_set_stars": "45 (23 CONFIRMED, 22 FALSE POSITIVE)",
+    "single_koi_test_diagnostic_stars": "37 (15 CONFIRMED, 22 FALSE POSITIVE; exploratory only)",
+    "label_provenance": "cumulative koi_disposition \u2014 unverified_cumulative_vs_dr25"
+  }
+}
