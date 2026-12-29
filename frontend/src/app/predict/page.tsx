@@ -281,10 +281,10 @@ export default function PredictPage() {
                   comma-separated finite numbers (Row 1 = Ch0, Row 2 = Ch1).
                 </p>
                 <p className="text-slate-400">
-                  Sample file contains authentic Kepler validation window{" "}
-                  <code className="font-mono">X_val[0]</code> ({artifacts.sample_meta.kepoi_name},{" "}
-                  KIC {artifacts.sample_meta.kepid}, NASA KOI label:{" "}
-                  {artifacts.sample_meta.koi_disposition}).
+                  NASA Kepler sample CSVs contain authentic preprocessed transit windows from the
+                  sample library. Each file represents one 101-point, two-channel window. Archival
+                  NASA labels and model screening predictions are documented separately in the
+                  sample library.
                 </p>
               </div>
             </div>
