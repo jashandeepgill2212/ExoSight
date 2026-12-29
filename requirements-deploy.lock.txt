@@ -1,0 +1,50 @@
+# ==============================================================================
+# ExoSight — Locked Production Runtime Dependencies (PyPI-only, Non-Torch)
+# Target: Render Free — Linux x86_64, CPython 3.11.8, CPU-only profile
+#   (ENABLE_LIGHTCURVE_LAB=false, FREE_TIER_MODE=true)
+#
+# Verified in Phase S1R.3.2 against official PyPI JSON metadata and
+# PyTorch CPU index PEP 658 metadata for torch==2.16.0+cpu.
+#
+# IMPORTANT:
+#   - Contains ONLY the 28 exact PyPI-pinned runtime + transitive packages.
+#   - Excludes torch (installed separately with --no-deps strictly from
+#     https://download.pytorch.org/whl/cpu as "torch==2.16.0+cpu").
+#   - Excludes --extra-index-url to eliminate dual-index resolution ambiguity.
+#   - Excludes CUDA/NVIDIA/Triton, Windows-only, plotting, research, and test
+#     packages.
+#
+# Install sequence (see render.yaml buildCommand):
+#   pip install --no-cache-dir --only-binary=:all: -r requirements-deploy.lock.txt
+#   pip install --no-cache-dir --no-deps --index-url https://download.pytorch.org/whl/cpu "torch==2.16.0+cpu"
+#   pip check
+# ==============================================================================
+
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.168.5
+filelock==4.7.0
+fsspec==2026.9.0
+h11==0.16.0
+idna==3.22
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.4.6
+opentelemetry-api==1.46.2
+pandas==2.3.3
+pydantic==2.14.4
+pydantic-core==2.50.5
+python-dateutil==2.9.0.post0
+pytz==2026.6
+setuptools==84.2.1
+six==1.17.0
+starlette==1.11.2
+sympy==1.14.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+uvicorn==0.58.0
