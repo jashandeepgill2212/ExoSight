@@ -21,6 +21,7 @@ import {
   validateWindowCsv,
 } from "@/lib/validation";
 import { LightCurveChart } from "@/components/LightCurveChart";
+import { SampleLibrary } from "@/components/SampleLibrary";
 import { StatusPill } from "@/components/StatusPill";
 import artifacts from "@/data/project_artifacts.json";
 
@@ -531,6 +532,8 @@ export default function PredictPage() {
           }
         />
       )}
+
+      <SampleLibrary />
     </div>
   );
 }
