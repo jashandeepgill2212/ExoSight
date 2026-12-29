@@ -188,3 +188,19 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Local V3 Acquisition & Validation Library (Never commit raw FITS/NPZ) ---
+data/raw_v3/
+data/metadata_v3/
+data/processed_v3/
+
+# --- Private Keys & Certificates ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+id_dsa*
