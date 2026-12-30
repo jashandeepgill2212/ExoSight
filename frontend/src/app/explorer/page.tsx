@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, ChevronLeft, ChevronRight, Database, Search, X } from "lucide-react";
+import { isAbortError } from "@/lib/api";
 import { fetchExplorerDetail, fetchExplorerList } from "@/lib/v2_api";
 import type {
   ExplorerCandidate,
@@ -52,38 +53,53 @@ export default function ExplorerPage() {
 
   const [selected, setSelected] = useState<ExplorerDetailResponse | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const activeListRef = useRef<AbortController | null>(null);
 
   const load = useCallback(async (targetPage = page) => {
+    activeListRef.current?.abort();
+    const controller = new AbortController();
+    activeListRef.current = controller;
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchExplorerList({
-        q,
-        disposition,
-        track,
-        acquisition_status: acqStatus,
-        period_min: periodMin,
-        period_max: periodMax,
-        depth_min: depthMin,
-        depth_max: depthMax,
-        duration_min: durationMin,
-        duration_max: durationMax,
-        sort_by: sortBy,
-        sort_dir: sortDir,
-        page: targetPage,
-        page_size: 25,
-      });
+      const res = await fetchExplorerList(
+        {
+          q,
+          disposition,
+          track,
+          acquisition_status: acqStatus,
+          period_min: periodMin,
+          period_max: periodMax,
+          depth_min: depthMin,
+          depth_max: depthMax,
+          duration_min: durationMin,
+          duration_max: durationMax,
+          sort_by: sortBy,
+          sort_dir: sortDir,
+          page: targetPage,
+          page_size: 25,
+        },
+        { signal: controller.signal }
+      );
+      if (controller.signal.aborted) return;
       setData(res);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(err instanceof Error ? err.message : "Failed to load NASA KOI catalogue.");
       setData(null);
     } finally {
-      setLoading(false);
+      if (activeListRef.current === controller) {
+        activeListRef.current = null;
+        setLoading(false);
+      }
     }
   }, [q, disposition, track, acqStatus, periodMin, periodMax, depthMin, depthMax, durationMin, durationMax, sortBy, sortDir, page]);
 
   useEffect(() => {
     void load(page);
+    return () => {
+      activeListRef.current?.abort();
+    };
   }, [load, page]);
 
   const handleApply = (e: React.FormEvent) => {
@@ -290,8 +306,18 @@ export default function ExplorerPage() {
       </form>
 
       {error && (
-        <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
-          {error}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => {
+              if (!loading) void load(page);
+            }}
+            className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Retrying…" : "Retry"}
+          </button>
         </div>
       )}
 

@@ -89,6 +89,9 @@ jobs:
       - name: Run TypeScript check
         run: npx tsc --noEmit
 
+      - name: Run retry helper unit tests
+        run: node --test tests/retry.test.mjs
+
       - name: Build production bundle
         run: npm run build
 

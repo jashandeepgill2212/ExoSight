@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, Sigma } from "lucide-react";
 import {
   Bar,
@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { isAbortError } from "@/lib/api";
 import {
   fetchUncertaintySamples,
   fetchUncertaintySampleWindow,
@@ -34,33 +35,54 @@ export default function UncertaintyPage() {
   const [data, setData] = useState<UncertaintyResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const activeRequestRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    fetchUncertaintySamples(group, 16)
+    const controller = new AbortController();
+    fetchUncertaintySamples(group, 16, { signal: controller.signal })
       .then((res) => {
+        if (controller.signal.aborted) return;
         setSamples(res.items);
         if (res.items.length > 0) setSelectedIdx(res.items[0].test_index);
       })
-      .catch(() => setSamples([]));
+      .catch((err) => {
+        if (!isAbortError(err)) setSamples([]);
+      });
+    return () => controller.abort();
   }, [group]);
 
   const execute = useCallback(async (g: string, idx: number) => {
+    activeRequestRef.current?.abort();
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
     setLoading(true);
     setError(null);
     try {
-      const winObj = await fetchUncertaintySampleWindow(g, idx);
-      const res = await runUncertaintyWindow({ window: winObj.window, ensemble_group: g });
+      const winObj = await fetchUncertaintySampleWindow(g, idx, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      const res = await runUncertaintyWindow(
+        { window: winObj.window, ensemble_group: g },
+        { signal: controller.signal }
+      );
+      if (controller.signal.aborted) return;
       setData(res);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(err instanceof Error ? err.message : "Failed to run 5-seed ensemble.");
       setData(null);
     } finally {
-      setLoading(false);
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void execute(group, selectedIdx);
+    return () => {
+      activeRequestRef.current?.abort();
+    };
   }, [execute, group, selectedIdx]);
 
   const barData = data
@@ -125,7 +147,21 @@ export default function UncertaintyPage() {
         </label>
       </div>
 
-      {error && <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">{error}</div>}
+      {error && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => {
+              if (!loading) void execute(group, selectedIdx);
+            }}
+            className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Retrying…" : "Retry"}
+          </button>
+        </div>
+      )}
       {loading && <div className="py-16 text-center text-sm text-slate-400">Evaluating homogeneous 5-seed frozen CNN ensemble...</div>}
 
       {!loading && data && (

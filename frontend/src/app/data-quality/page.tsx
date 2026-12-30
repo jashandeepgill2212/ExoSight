@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
+import { isAbortError } from "@/lib/api";
 import { fetchDataQuality } from "@/lib/v2_api";
 import type { ConservationTotals, DataQualityResponse } from "@/lib/v2_types";
 
@@ -50,17 +51,54 @@ export default function DataQualityPage() {
   const [data, setData] = useState<DataQualityResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const activeRequestRef = useRef<AbortController | null>(null);
+
+  const loadDataQuality = useCallback(async () => {
+    activeRequestRef.current?.abort();
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetchDataQuality({ signal: controller.signal });
+      if (controller.signal.aborted) return;
+      setData(res);
+    } catch (err) {
+      if (isAbortError(err)) return;
+      setError(err instanceof Error ? err.message : "Failed to load data quality summary.");
+      setData(null);
+    } finally {
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+        setLoading(false);
+      }
+    }
+  }, []);
 
   useEffect(() => {
-    fetchDataQuality()
-      .then((res) => setData(res))
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load data quality summary."))
-      .finally(() => setLoading(false));
-  }, []);
+    void loadDataQuality();
+    return () => {
+      activeRequestRef.current?.abort();
+    };
+  }, [loadDataQuality]);
 
   if (loading) return <div className="py-20 text-center text-sm text-slate-400">Loading cached quality & conservation reports...</div>;
   if (error || !data) {
-    return <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-5 text-sm text-rose-200">{error || "Data quality reports unavailable."}</div>;
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-5 text-sm text-rose-200">
+        <span>{error || "Data quality reports unavailable."}</span>
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => {
+            if (!loading) void loadDataQuality();
+          }}
+          className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Retrying…" : "Retry"}
+        </button>
+      </div>
+    );
   }
 
   return (

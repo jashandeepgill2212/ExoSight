@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, FlaskConical } from "lucide-react";
 import {
   Bar,
@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { isAbortError } from "@/lib/api";
 import { fetchModelComparison } from "@/lib/v2_api";
 import type { ComparisonResponse } from "@/lib/v2_types";
 
@@ -33,21 +34,54 @@ export default function ModelsLabPage() {
   const [error, setError] = useState<string | null>(null);
   const [activeTrack, setActiveTrack] = useState<"track_b" | "track_a">("track_b");
   const [level, setLevel] = useState<"target" | "window">("target");
+  const activeRequestRef = useRef<AbortController | null>(null);
+
+  const loadComparison = useCallback(async () => {
+    activeRequestRef.current?.abort();
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetchModelComparison({ signal: controller.signal });
+      if (controller.signal.aborted) return;
+      setData(res);
+    } catch (err) {
+      if (isAbortError(err)) return;
+      setError(err instanceof Error ? err.message : "Failed to load comparison metrics.");
+      setData(null);
+    } finally {
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+        setLoading(false);
+      }
+    }
+  }, []);
 
   useEffect(() => {
-    fetchModelComparison()
-      .then((res) => setData(res))
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load comparison metrics."))
-      .finally(() => setLoading(false));
-  }, []);
+    void loadComparison();
+    return () => {
+      activeRequestRef.current?.abort();
+    };
+  }, [loadComparison]);
 
   if (loading) {
     return <div className="py-20 text-center text-sm text-slate-400">Loading verified Track A & Track B experiment artifacts...</div>;
   }
   if (error || !data) {
     return (
-      <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-5 text-sm text-rose-200">
-        {error || "Model comparison artifacts unavailable."}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-5 text-sm text-rose-200">
+        <span>{error || "Model comparison artifacts unavailable."}</span>
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => {
+            if (!loading) void loadComparison();
+          }}
+          className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? "Retrying…" : "Retry"}
+        </button>
       </div>
     );
   }

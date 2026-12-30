@@ -1,9 +1,20 @@
+import {
+  MAX_TRANSIENT_503_RETRIES,
+  TRANSIENT_503_RETRY_DELAY_MS,
+  createAbortError,
+  createLinkedAbortController,
+  executeWithTransient503Retry,
+  isAbortError,
+  isRetryableTransient503,
+} from "./retry";
 import type {
   HealthResponse,
   ModelInfoResponse,
   PredictionResponse,
   TransitWindowMatrix,
 } from "./types";
+
+export { isAbortError };
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
@@ -59,20 +70,29 @@ export function isDisabledFeatureBody(body: unknown): boolean {
   );
 }
 
-async function fetchJsonWithTimeout<T>(
+export interface RequestOptions {
+  signal?: AbortSignal;
+}
+
+export interface FetchJsonOptions {
+  timeoutMs?: number;
+  retryOn503?: boolean;
+  signal?: AbortSignal;
+}
+
+async function fetchJsonOnce<T>(
   path: string,
-  init: RequestInit = {},
-  timeoutMs = DEFAULT_TIMEOUT_MS
+  init: RequestInit,
+  timeoutMs: number,
+  externalSignal?: AbortSignal
 ): Promise<T> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const linked = createLinkedAbortController(timeoutMs, externalSignal);
 
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
-      signal: controller.signal,
+      signal: linked.signal,
       headers: {
-        "Content-Type": "application/json",
         ...(init.headers || {}),
       },
       cache: "no-store",
@@ -103,43 +123,85 @@ async function fetchJsonWithTimeout<T>(
 
     return body as T;
   } catch (err) {
+    if (linked.didCallerAbort()) {
+      throw createAbortError();
+    }
     if (err instanceof ApiError) {
       throw err;
     }
-    if (err instanceof Error && err.name === "AbortError") {
+    if (linked.didTimeout() || (err instanceof Error && err.name === "AbortError")) {
       throw new ApiError(buildTimeoutMessage(path, timeoutMs), 0, true);
     }
     throw new ApiError(buildOfflineMessage(), 0, true);
   } finally {
-    clearTimeout(timer);
+    linked.cleanup();
   }
 }
 
-export function getHealth(): Promise<HealthResponse> {
-  return fetchJsonWithTimeout<HealthResponse>(
+export function fetchJsonWithRetry<T>(
+  path: string,
+  init: RequestInit = {},
+  options: FetchJsonOptions = {}
+): Promise<T> {
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const maxRetries = options.retryOn503 ? MAX_TRANSIENT_503_RETRIES : 0;
+
+  return executeWithTransient503Retry({
+    attempt: () => fetchJsonOnce<T>(path, init, timeoutMs, options.signal),
+    shouldRetry: (err) =>
+      err instanceof ApiError &&
+      isRetryableTransient503(err.status, err.isDisabledFeature),
+    maxRetries,
+    retryDelayMs: TRANSIENT_503_RETRY_DELAY_MS,
+    signal: options.signal,
+  });
+}
+
+export function getHealth(options?: RequestOptions): Promise<HealthResponse> {
+  return fetchJsonWithRetry<HealthResponse>(
     "/health",
-    { method: "GET" },
-    HEALTH_TIMEOUT_MS
+    {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    },
+    {
+      timeoutMs: HEALTH_TIMEOUT_MS,
+      retryOn503: true,
+      signal: options?.signal,
+    }
   );
 }
 
-export function getModelInfo(): Promise<ModelInfoResponse> {
-  return fetchJsonWithTimeout<ModelInfoResponse>(
+export function getModelInfo(options?: RequestOptions): Promise<ModelInfoResponse> {
+  return fetchJsonWithRetry<ModelInfoResponse>(
     "/model/info",
-    { method: "GET" },
-    IS_LOCAL_API ? 8_000 : 45_000
+    {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    },
+    {
+      timeoutMs: IS_LOCAL_API ? 8_000 : 45_000,
+      retryOn503: true,
+      signal: options?.signal,
+    }
   );
 }
 
 export function predictSingleWindow(
-  window: TransitWindowMatrix
+  window: TransitWindowMatrix,
+  options?: RequestOptions
 ): Promise<PredictionResponse> {
-  return fetchJsonWithTimeout<PredictionResponse>(
+  return fetchJsonWithRetry<PredictionResponse>(
     "/predict",
     {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ window }),
     },
-    IS_LOCAL_API ? 15_000 : 50_000
+    {
+      timeoutMs: IS_LOCAL_API ? 15_000 : 50_000,
+      retryOn503: true,
+      signal: options?.signal,
+    }
   );
 }

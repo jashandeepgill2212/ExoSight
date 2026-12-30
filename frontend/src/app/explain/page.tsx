@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Sparkles } from "lucide-react";
 import {
   CartesianGrid,
@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { isAbortError } from "@/lib/api";
 import {
   fetchUncertaintySamples,
   fetchUncertaintySampleWindow,
@@ -38,44 +39,65 @@ export default function ExplainPage() {
   const [data, setData] = useState<ExplainResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const activeExplainRef = useRef<AbortController | null>(null);
 
   const sampleGroup = modelGroup === "v1_pilot" ? "default_policyB" : modelGroup;
 
   useEffect(() => {
-    fetchUncertaintySamples(sampleGroup, 16)
+    const controller = new AbortController();
+    fetchUncertaintySamples(sampleGroup, 16, { signal: controller.signal })
       .then((res) => {
+        if (controller.signal.aborted) return;
         setSamples(res.items);
         if (res.items.length > 0) setSelectedIdx(res.items[0].test_index);
       })
-      .catch(() => setSamples([]));
+      .catch((err) => {
+        if (!isAbortError(err)) setSamples([]);
+      });
+    return () => controller.abort();
   }, [sampleGroup]);
 
   const executeExplain = useCallback(async (grp: string, s: number, idx: number) => {
+    activeExplainRef.current?.abort();
+    const controller = new AbortController();
+    activeExplainRef.current = controller;
     setLoading(true);
     setError(null);
     try {
       const sg = grp === "v1_pilot" ? "default_policyB" : grp;
-      const winObj = await fetchUncertaintySampleWindow(sg, idx);
+      const winObj = await fetchUncertaintySampleWindow(sg, idx, { signal: controller.signal });
+      if (controller.signal.aborted) return;
       setSampleLabel(`${winObj.kepoi_name} (KIC ${winObj.kepid}, ep ${winObj.epoch_index}, archive: ${winObj.koi_disposition})`);
-      const res = await runExplainWindow({
-        window: winObj.window,
-        model_group: grp,
-        seed: grp === "v1_pilot" ? 42 : s,
-        method: "all",
-        ig_steps: 128,
-        occlusion_width: 5,
-      });
+      const res = await runExplainWindow(
+        {
+          window: winObj.window,
+          model_group: grp,
+          seed: grp === "v1_pilot" ? 42 : s,
+          method: "all",
+          ig_steps: 128,
+          occlusion_width: 5,
+        },
+        { signal: controller.signal }
+      );
+      if (controller.signal.aborted) return;
       setData(res);
     } catch (err) {
+      if (isAbortError(err)) return;
       setError(err instanceof Error ? err.message : "Failed to compute attributions.");
       setData(null);
     } finally {
-      setLoading(false);
+      if (activeExplainRef.current === controller) {
+        activeExplainRef.current = null;
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void executeExplain(modelGroup, seed, selectedIdx);
+    return () => {
+      activeExplainRef.current?.abort();
+    };
   }, [executeExplain, modelGroup, seed, selectedIdx]);
 
   const ig = data?.methods.integrated_gradients;
@@ -162,7 +184,21 @@ export default function ExplainPage() {
         </label>
       </div>
 
-      {error && <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">{error}</div>}
+      {error && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => {
+              if (!loading) void executeExplain(modelGroup, seed, selectedIdx);
+            }}
+            className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Retrying…" : "Retry"}
+          </button>
+        </div>
+      )}
       {loading && <div className="py-16 text-center text-sm text-slate-400">Computing PyTorch IG, Input×Gradient, and Occlusion attributions...</div>}
 
       {!loading && data && (

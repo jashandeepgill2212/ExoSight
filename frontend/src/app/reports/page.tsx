@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, FileText, Printer } from "lucide-react";
+import { isAbortError } from "@/lib/api";
 import { fetchScientificReport, getScientificReportHtmlUrl } from "@/lib/v2_api";
 import type { ScientificReportResponse } from "@/lib/v2_types";
 
@@ -10,18 +11,36 @@ export default function ReportsPage() {
   const [includeExamples, setIncludeExamples] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const activeRequestRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
+  const loadReport = useCallback(async (withExamples: boolean) => {
+    activeRequestRef.current?.abort();
+    const controller = new AbortController();
+    activeRequestRef.current = controller;
     setLoading(true);
     setError(null);
-    fetchScientificReport(includeExamples)
-      .then((res) => setData(res))
-      .catch((err) => {
-        setError(err instanceof Error ? err.message : "Failed to generate report.");
-        setData(null);
-      })
-      .finally(() => setLoading(false));
-  }, [includeExamples]);
+    try {
+      const res = await fetchScientificReport(withExamples, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      setData(res);
+    } catch (err) {
+      if (isAbortError(err)) return;
+      setError(err instanceof Error ? err.message : "Failed to generate report.");
+      setData(null);
+    } finally {
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+        setLoading(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadReport(includeExamples);
+    return () => {
+      activeRequestRef.current?.abort();
+    };
+  }, [includeExamples, loadReport]);
 
   const htmlUrl = getScientificReportHtmlUrl(includeExamples);
 
@@ -75,8 +94,18 @@ export default function ReportsPage() {
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
-          {error}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200">
+          <span>{error}</span>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => {
+              if (!loading) void loadReport(includeExamples);
+            }}
+            className="rounded-xl border border-rose-300/40 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400/20 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Retrying…" : "Retry"}
+          </button>
         </div>
       )}
 
