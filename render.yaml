@@ -18,6 +18,10 @@ services:
         value: "false"
       - key: FREE_TIER_MODE
         value: "true"
+      # Enable single-value CF-Connecting-IP extraction behind Cloudflare/Render
+      # (never falls back to X-Forwarded-For; local dev defaults to false).
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
       # Set this in the Render dashboard to your exact Vercel HTTPS origin
       # (no trailing slash, no wildcard). Example: https://your-app.vercel.app
       - key: CORS_ORIGINS

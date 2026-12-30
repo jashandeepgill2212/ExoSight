@@ -17,12 +17,30 @@ from backend.app.config import (
     DEFAULT_EVALUATION_REPORT_PATH,
     DEFAULT_PREPROCESSING_REPORT_PATH,
     LIGHTCURVE_LAB_DISABLED_DETAIL,
+    MAX_EXPLAIN_BODY_BYTES,
+    MAX_PREDICTION_BODY_BYTES,
+    MAX_RATE_LIMIT_KEYS,
+    MAX_UNCERTAINTY_BODY_BYTES,
+    RATE_LIMIT_EXPENSIVE_PER_MIN,
+    RATE_LIMIT_GENERAL_PER_MIN,
+    RATE_LIMIT_PREDICT_PER_MIN,
+    RATE_LIMIT_WINDOW_SECONDS,
     SCREENING_DISCLAIMER,
     get_checkpoint_path,
     get_cors_origins,
+    get_max_concurrent_expensive,
     get_model_config_path,
+    get_trusted_proxy_hops,
     is_free_tier_mode,
     is_lightcurve_lab_enabled,
+    is_proxy_headers_trusted,
+)
+from backend.app.middleware import (
+    ConcurrencyLimitMiddleware,
+    RateLimitMiddleware,
+    RequestBodyLimitMiddleware,
+    SecurityHeadersMiddleware,
+    apply_security_headers,
 )
 from backend.app.routes import (
     comparison_v2,
@@ -182,6 +200,36 @@ def create_app(
         redoc_url="/redoc",
     )
 
+    # Registered innermost (LIFO) so HTTP 413/400 responses from body limiting
+    # flow outward through CORSMiddleware and SecurityHeadersMiddleware.
+    application.add_middleware(
+        RequestBodyLimitMiddleware,
+        path_limits={
+            "/predict": MAX_PREDICTION_BODY_BYTES,
+            "/api/v2/explain": MAX_EXPLAIN_BODY_BYTES,
+            "/api/v2/uncertainty": MAX_UNCERTAINTY_BODY_BYTES,
+        },
+    )
+    # Added outside RequestBodyLimitMiddleware and inside RateLimitMiddleware
+    # (LIFO) so over-quota clients still receive 429 first, while busy 503
+    # responses avoid body buffering and retain CORS + security headers.
+    application.add_middleware(
+        ConcurrencyLimitMiddleware,
+        max_concurrent=get_max_concurrent_expensive(),
+    )
+    # Added immediately outside ConcurrencyLimitMiddleware (and inside CORS /
+    # SecurityHeadersMiddleware via LIFO) so rate-limited requests are rejected
+    # before touching the concurrency gate or streaming bodies.
+    application.add_middleware(
+        RateLimitMiddleware,
+        general_limit=RATE_LIMIT_GENERAL_PER_MIN,
+        predict_limit=RATE_LIMIT_PREDICT_PER_MIN,
+        expensive_limit=RATE_LIMIT_EXPENSIVE_PER_MIN,
+        window_seconds=RATE_LIMIT_WINDOW_SECONDS,
+        max_keys=MAX_RATE_LIMIT_KEYS,
+        trust_proxy_headers=is_proxy_headers_trusted(),
+        trusted_proxy_hops=get_trusted_proxy_hops(),
+    )
     application.add_middleware(
         CORSMiddleware,
         allow_origins=get_cors_origins(),
@@ -189,14 +237,20 @@ def create_app(
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type"],
     )
+    # Added after CORSMiddleware so it wraps outermost: all responses—including
+    # OPTIONS preflights and error responses—receive security headers without
+    # altering Access-Control-* headers negotiated by CORSMiddleware.
+    application.add_middleware(SecurityHeadersMiddleware)
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("Unhandled error while serving %s %s", request.method, request.url.path)
-        return JSONResponse(
+        response = JSONResponse(
             status_code=500,
             content={"detail": "Internal server error."},
         )
+        apply_security_headers(response.headers, request.url.path)
+        return response
 
     application.include_router(health.router)
     application.include_router(model_info.router)
