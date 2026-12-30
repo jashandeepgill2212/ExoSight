@@ -178,6 +178,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# TypeScript incremental build artifacts
+*.tsbuildinfo
+
 # --- IDE / Editor ---
 .vscode/
 .idea/
