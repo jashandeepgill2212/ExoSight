@@ -16,8 +16,19 @@
 
 ---
 
+## Preview
+
+![ExoSight homepage showing the procedural 3D exoplanet visualization and live ExoplanetCNN1D telemetry from the CPU inference API](docs/screenshots/exosight-homepage.png)
+*ExoSight live homepage (`/`): procedural 3D exoplanet visualization and live telemetry from the frozen `ExoplanetCNN1D` CPU API (V1 pilot cohort, n = 15 independent test stars).*
+
+![ExoSight prediction console showing CSV upload, manual entry, accepted schemas, and awaiting-input screening panel](docs/screenshots/exosight-prediction.png)
+*ExoSight prediction workflow (`/predict`): preprocessed `(2 × 101)` CSV upload and manual entry console with raw FITS rejection, accepted schema guidance, and live screening result panel (placeholder predictions are never displayed).*
+
+---
+
 ## Table of Contents
 
+- [Preview](#preview)
 - [Key Capabilities](#key-capabilities)
 - [Architecture & Hosting](#architecture--hosting)
 - [Scientific Methodology & Provenance](#scientific-methodology--provenance)
@@ -348,7 +359,7 @@ cd frontend && node --test tests/retry.test.mjs
 
 ## Repository Scope
 
-- The repository contains **295 tracked files after inclusion of `SECURITY.md` in this release** (`294` tracked prior to staging `SECURITY.md`): application code, tests, CI workflow, docs, static dashboard charts, `10` authentic V3 sample CSVs + provenance manifest, the legacy `real_validation_window_sample.csv`, frozen V1 + Track B CNN checkpoints (`ml/checkpoints/best_cnn_model.pt` and `20` Track B `.pt` files), and lightweight metadata/metrics files required by the deployed routes.
+- The repository contains **308 tracked files after inclusion of the two screenshots in `docs/screenshots/`** (`306` tracked prior to staging them): application code, tests, CI workflow, docs, screenshots, static dashboard charts, `10` authentic V3 sample CSVs + provenance manifest, the legacy `real_validation_window_sample.csv`, frozen V1 + Track B CNN checkpoints (`ml/checkpoints/best_cnn_model.pt` and `20` Track B `.pt` files), and lightweight metadata/metrics files required by the deployed routes.
 - Large raw archives—Kepler DR25 FITS files, lossless NPZ archives, and local V3 raw/metadata/processed directories (`data/raw_v3/`, `data/metadata_v3/`, `data/processed_v3/`)—are excluded via `.gitignore`.
 - Core scientific artifacts are preserved read-only and verified via SHA-256 manifests (`data/metadata_v2/trackA/koi_provenance_v2.json`, `data/metadata_v2/trackB/trackB_selection_manifest_v2.json`, `data/processed_v2/trackB/trackB_stageB3_summary.json`, `data/evaluation_v2/trackB/stageB4/preflight/preflight_integrity_report.json`).
 
