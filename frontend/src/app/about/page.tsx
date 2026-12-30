@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "About | ExoSight",
   description:
     "Architecture, scientific disclosures, verified research cohorts, limitations, and source links for ExoSight—an independent NASA Kepler DR25 transit-screening platform.",
+  alternates: {
+    canonical: "https://exo-sight-mu.vercel.app/about",
+  },
 };
 
 const RESEARCH_STACK = [

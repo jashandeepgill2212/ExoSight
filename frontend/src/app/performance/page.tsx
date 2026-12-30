@@ -1,8 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
 import artifacts from "@/data/project_artifacts.json";
 import { ChartFigure } from "@/components/ChartFigure";
 import { PerformanceBarChart } from "@/components/PerformanceBarChart";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://exo-sight-mu.vercel.app/performance",
+  },
+};
 
 function pct(v: number | null | undefined): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";

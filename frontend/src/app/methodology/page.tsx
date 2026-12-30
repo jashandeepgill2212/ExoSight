@@ -1,7 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import { CheckCircle2, Cpu, Layers, ShieldCheck, Telescope } from "lucide-react";
 import artifacts from "@/data/project_artifacts.json";
 import { ChartFigure } from "@/components/ChartFigure";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://exo-sight-mu.vercel.app/methodology",
+  },
+};
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 

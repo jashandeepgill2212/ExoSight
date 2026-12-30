@@ -1,9 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Database, Orbit, Telescope, XCircle } from "lucide-react";
 import artifacts from "@/data/project_artifacts.json";
 import { MetricCard } from "@/components/MetricCard";
 import { OverviewCharts } from "@/components/OverviewCharts";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://exo-sight-mu.vercel.app/overview",
+  },
+};
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
