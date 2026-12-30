@@ -10,11 +10,18 @@ import ipaddress
 import math
 import time
 from collections import OrderedDict
-from typing import Callable, Mapping
+from typing import Callable, Iterable, Mapping
+from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+HSTS_HEADER_VALUE = "max-age=31536000"
+APPROVED_PRODUCTION_REPORT_FRAME_ANCESTOR = "https://exo-sight-mu.vercel.app"
+APPROVED_REPORT_FRAME_ANCESTORS: frozenset[str] = frozenset(
+    {APPROVED_PRODUCTION_REPORT_FRAME_ANCESTOR}
+)
 
 BASE_SECURITY_HEADERS: tuple[tuple[str, str], ...] = (
     ("X-Content-Type-Options", "nosniff"),
@@ -40,15 +47,111 @@ NO_STORE_PREFIXES: tuple[str, ...] = ("/api/v2/uncertainty/",)
 #   - Inline onclick="window.print()" handler on the Print / Save as PDF button
 #   - Zero external scripts, stylesheets, fonts, images, frames, or network calls
 REPORT_HTML_PATH = "/api/v2/reports/scientific/html"
-REPORT_HTML_CSP = (
+_REPORT_HTML_CSP_BASE = (
     "default-src 'none'; "
     "style-src 'unsafe-inline'; "
     "script-src 'unsafe-inline'; "
     "img-src 'self' data:; "
     "base-uri 'none'; "
     "form-action 'none'; "
-    "frame-ancestors 'none'"
 )
+REPORT_HTML_CSP = f"{_REPORT_HTML_CSP_BASE}frame-ancestors 'none'"
+
+
+def _normalize_single_origin(raw: str) -> str | None:
+    """Validate and normalize a strict scheme://host[:port] origin string."""
+    if not isinstance(raw, str):
+        return None
+    if not raw or any(ch.isspace() for ch in raw):
+        return None
+    if "*" in raw or ";" in raw or "," in raw:
+        return None
+    try:
+        parsed = urlsplit(raw)
+        port = parsed.port
+    except ValueError:
+        return None
+    scheme = parsed.scheme.lower()
+    if scheme not in ("http", "https"):
+        return None
+    if not parsed.hostname:
+        return None
+    if parsed.username is not None or parsed.password is not None:
+        return None
+    if parsed.path != "" or parsed.query != "" or parsed.fragment != "":
+        return None
+    hostname = parsed.hostname.lower()
+    if ":" in hostname:
+        # Reject bracketless IPv6 ambiguities; keep canonical bracketed form.
+        host_part = f"[{hostname}]"
+    else:
+        host_part = hostname
+    if port is None:
+        return f"{scheme}://{host_part}"
+    if (scheme == "https" and port == 443) or (scheme == "http" and port == 80):
+        return f"{scheme}://{host_part}"
+    return f"{scheme}://{host_part}:{port}"
+
+
+def validate_frame_ancestors(
+    origins: Iterable[str] | None,
+    *,
+    allowed_exact_origins: frozenset[str] = APPROVED_REPORT_FRAME_ANCESTORS,
+) -> tuple[str, ...]:
+    """Return deduplicated valid framing origins strictly inside the allowlist."""
+    if not origins:
+        return ()
+    approved_normalized: set[str] = set()
+    for candidate in allowed_exact_origins:
+        norm = _normalize_single_origin(candidate)
+        if norm is not None:
+            approved_normalized.add(norm)
+    if not approved_normalized:
+        return ()
+
+    result: list[str] = []
+    seen: set[str] = set()
+    for raw in origins:
+        norm = _normalize_single_origin(raw)
+        if norm is None or norm not in approved_normalized or norm in seen:
+            continue
+        seen.add(norm)
+        result.append(norm)
+    return tuple(result)
+
+
+def build_report_html_csp(frame_ancestors: tuple[str, ...] = ()) -> str:
+    """Build scoped CSP for the scientific HTML report endpoint."""
+    if not frame_ancestors:
+        return REPORT_HTML_CSP
+    return f"{_REPORT_HTML_CSP_BASE}frame-ancestors {' '.join(frame_ancestors)}"
+
+
+def resolve_is_https_request(
+    scope: Scope,
+    *,
+    trust_proxy_headers: bool = False,
+) -> bool:
+    """Return True only when HTTPS is established directly or via trusted proxy.
+
+    - Direct ASGI ``scheme == "https"`` always returns True.
+    - When ``trust_proxy_headers`` is False (local/direct default), forwarded
+      headers are completely ignored.
+    - When ``trust_proxy_headers`` is True (behind Cloudflare/Render TLS
+      termination, where Render documents setting ``X-Forwarded-Proto``),
+      accepts ONLY a single, comma-free ``X-Forwarded-Proto`` header equal to
+      ``"https"`` (case-insensitive after stripping). Absence, ``"http"``,
+      multiple headers, or comma-separated values return False so HSTS is never
+      emitted purely from proxy-trust configuration.
+    """
+    if str(scope.get("scheme", "")).lower() == "https":
+        return True
+    if not trust_proxy_headers:
+        return False
+    proto_values = Headers(scope=scope).getlist("x-forwarded-proto")
+    if len(proto_values) == 1 and "," not in proto_values[0]:
+        return proto_values[0].strip().lower() == "https"
+    return False
 
 
 def _requires_no_store(path: str) -> bool:
@@ -57,22 +160,41 @@ def _requires_no_store(path: str) -> bool:
     return any(path.startswith(prefix) for prefix in NO_STORE_PREFIXES)
 
 
-def apply_security_headers(headers: MutableHeaders, path: str) -> None:
+def apply_security_headers(
+    headers: MutableHeaders,
+    path: str,
+    *,
+    enable_hsts: bool = False,
+    report_frame_ancestors: tuple[str, ...] = (),
+) -> None:
     """Set defensive HTTP security headers without overwriting existing values."""
+    allow_report_framing = path == REPORT_HTML_PATH and bool(report_frame_ancestors)
     for name, value in BASE_SECURITY_HEADERS:
+        if allow_report_framing and name == "X-Frame-Options":
+            continue
         if name not in headers:
             headers[name] = value
+    if enable_hsts and "Strict-Transport-Security" not in headers:
+        headers["Strict-Transport-Security"] = HSTS_HEADER_VALUE
     if _requires_no_store(path) and "Cache-Control" not in headers:
         headers["Cache-Control"] = "no-store"
     if path == REPORT_HTML_PATH and "Content-Security-Policy" not in headers:
-        headers["Content-Security-Policy"] = REPORT_HTML_CSP
+        headers["Content-Security-Policy"] = build_report_html_csp(report_frame_ancestors)
 
 
 class SecurityHeadersMiddleware:
     """Pure-ASGI middleware that appends standard HTTP security headers safely."""
 
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        trust_proxy_headers: bool = False,
+        report_frame_ancestors: tuple[str, ...] = (),
+    ) -> None:
         self.app = app
+        self.trust_proxy_headers = bool(trust_proxy_headers)
+        self.report_frame_ancestors = validate_frame_ancestors(report_frame_ancestors)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -80,10 +202,19 @@ class SecurityHeadersMiddleware:
             return
 
         path = scope.get("path", "")
+        is_https_request = resolve_is_https_request(
+            scope,
+            trust_proxy_headers=self.trust_proxy_headers,
+        )
 
         async def send_with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
-                apply_security_headers(MutableHeaders(scope=message), path)
+                apply_security_headers(
+                    MutableHeaders(scope=message),
+                    path,
+                    enable_hsts=is_https_request,
+                    report_frame_ancestors=self.report_frame_ancestors,
+                )
             await send(message)
 
         await self.app(scope, receive, send_with_headers)

@@ -41,6 +41,8 @@ from backend.app.middleware import (
     RequestBodyLimitMiddleware,
     SecurityHeadersMiddleware,
     apply_security_headers,
+    resolve_is_https_request,
+    validate_frame_ancestors,
 )
 from backend.app.routes import (
     comparison_v2,
@@ -230,9 +232,13 @@ def create_app(
         trust_proxy_headers=is_proxy_headers_trusted(),
         trusted_proxy_hops=get_trusted_proxy_hops(),
     )
+    cors_origins = get_cors_origins()
+    trust_proxy_headers = is_proxy_headers_trusted()
+    report_frame_ancestors = validate_frame_ancestors(cors_origins)
+
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=get_cors_origins(),
+        allow_origins=cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Content-Type"],
@@ -240,7 +246,11 @@ def create_app(
     # Added after CORSMiddleware so it wraps outermost: all responses—including
     # OPTIONS preflights and error responses—receive security headers without
     # altering Access-Control-* headers negotiated by CORSMiddleware.
-    application.add_middleware(SecurityHeadersMiddleware)
+    application.add_middleware(
+        SecurityHeadersMiddleware,
+        trust_proxy_headers=trust_proxy_headers,
+        report_frame_ancestors=report_frame_ancestors,
+    )
 
     @application.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
@@ -249,7 +259,15 @@ def create_app(
             status_code=500,
             content={"detail": "Internal server error."},
         )
-        apply_security_headers(response.headers, request.url.path)
+        apply_security_headers(
+            response.headers,
+            request.url.path,
+            enable_hsts=resolve_is_https_request(
+                request.scope,
+                trust_proxy_headers=trust_proxy_headers,
+            ),
+            report_frame_ancestors=report_frame_ancestors,
+        )
         return response
 
     application.include_router(health.router)
