@@ -18,7 +18,7 @@ concurrency:
 jobs:
   backend:
     name: Backend Tests (Python 3.11.8, CPU-only)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       ENABLE_LIGHTCURVE_LAB: "false"
