@@ -19,7 +19,8 @@ export const PROJECT_LINKS = {
     "https://github.com/jashandeepgill2212/ExoSight/security/policy",
   presentationPdf: "/showcase/exosight_presentation.pdf",
   // Set only after uploading the editable PPTX as a verified GitHub Release asset.
-  presentationPptxUrl: null as string | null,
+  presentationPptxUrl:
+    "https://github.com/jashandeepgill2212/ExoSight/releases/download/v1.0.0/exosight_project_presentation.pptx",
 } as const;
 
 export interface ExplainerVideoItem {
