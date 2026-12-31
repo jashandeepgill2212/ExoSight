@@ -9,6 +9,7 @@ const PUBLIC_ROUTES = [
   "/performance",
   "/methodology",
   "/about",
+  "/showcase",
   "/explain",
   "/uncertainty",
   "/reports",

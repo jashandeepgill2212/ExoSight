@@ -67,10 +67,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <SpaceBackground />
 
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#02050c]/65 backdrop-blur-2xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-4 xl:gap-4 xl:px-8">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan xl:gap-3"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cosmos-cyan/40 bg-gradient-to-br from-sky-400/20 to-violet-500/20 text-cosmos-cyan shadow-[0_0_16px_rgba(56,189,248,0.18)]">
               <Orbit className="h-5 w-5" aria-hidden="true" />
@@ -87,7 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 lg:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 lg:flex xl:gap-1"
           >
             {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = pathname === href;
@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={href}
                   href={href}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan motion-reduce:transition-none ${
+                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan motion-reduce:transition-none xl:gap-1.5 xl:px-3.5 xl:text-[13px] ${
                     active
                       ? "bg-cosmos-cyan/15 text-cosmos-cyan shadow-[inset_0_0_0_1px_rgba(56,189,248,0.3)]"
                       : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
@@ -112,7 +112,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-haspopup="menu"
                 aria-expanded={labOpen}
                 onClick={() => setLabOpen((prev) => !prev)}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan ${
+                className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan xl:gap-1.5 xl:px-3.5 xl:text-[13px] ${
                   labActive
                     ? "bg-violet-500/20 text-violet-200 shadow-[inset_0_0_0_1px_rgba(167,139,250,0.4)]"
                     : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
@@ -160,7 +160,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="hidden shrink-0 lg:flex">
             <Link
               href="/predict"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-cosmos-cyan/40 bg-cosmos-cyan/10 px-4 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-cosmos-cyan/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-cosmos-cyan/40 bg-cosmos-cyan/10 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-cosmos-cyan/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan xl:px-4"
             >
               Launch Screener
             </Link>
@@ -246,6 +246,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="flex flex-col gap-1 md:items-end md:text-right">
+            <Link
+              href="/showcase"
+              className="text-xs font-medium text-cosmos-cyan transition hover:text-sky-200 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-cosmos-cyan"
+            >
+              Portfolio Showcase →
+            </Link>
             <p className="font-mono text-[11px] text-slate-400">
               NASA Exoplanet Archive · STScI / MAST
             </p>

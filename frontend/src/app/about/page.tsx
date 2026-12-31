@@ -48,6 +48,11 @@ const PRODUCTION_STACK = [
 
 const EXPLORE_LINKS = [
   {
+    href: "/showcase",
+    title: "Portfolio Showcase",
+    desc: "Visual walkthrough featuring architecture, separate cohorts, gallery, videos, and 20-slide deck.",
+  },
+  {
     href: "/predict",
     title: "Prediction Console & Sample Library",
     desc: "Upload a (2 × 101) CSV or download 10 authentic V3 DR25 samples for live screening.",
